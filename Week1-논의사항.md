@@ -1,4 +1,9 @@
 # Group12 Week1 
+> J013 구승효 (SeunghyoKu)
+> J084 박재윤 (j03y14)
+> J186 정수원 (JungSWon) 
+> S017 박성민 (rnfxl92) 
+> S039 이승진 (devilzcough)
 
 ## 논의사항 
 - 그라운드 룰
