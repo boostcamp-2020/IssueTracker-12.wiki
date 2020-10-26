@@ -1,9 +1,9 @@
 # Group12 Week1 
-> J013 구승효 (SeunghyoKu) <br>
-> J084 박재윤 (j03y14) <br>
-> J186 정수원 (JungSWon) <br>
-> S017 박성민 (rnfxl92) <br>
-> S039 이승진 (devilzcough) <br>
+> J013 구승효 (SeunghyoKu)
+> J084 박재윤 (j03y14)
+> J186 정수원 (JungSWon) 
+> S017 박성민 (rnfxl92) 
+> S039 이승진 (devilzcough)
 
 ## 논의사항 
 - 그라운드 룰
@@ -49,6 +49,8 @@
 #### BE
 - DB 설계 + ERD 작성 + 구현
 - Apple, Github OAuth 연결
+- API 문서 작성
+
 
 #### BE - CRUD API
 - 이슈
@@ -94,6 +96,7 @@
 - 마일스톤
     - 마일스톤 생성하기
         - 제목 | 완료일 (Optional- 연도.월.일) | 마일스톤 세부 내용
+        - 마일스톤 open/close는 구현x 
     - 마일스톤 목록 가져오기
         - 번호(id) | 제목 | 완료일 | open/close 이슈 개수
         - (참고) 이슈 open/close complete percent 계산 
@@ -114,3 +117,10 @@
 
 ### 이번주 도전과제
 - 후보 : 씨퀄라이즈, 스웨거 , ... 
+
+### 고민거리 
+#### Web 
+- SNS 로그인시 DB 관리 방법 
+    - SNS 로그인/회원가입 로직 정리
+#### 공통 
+- 일정관리 방법
