@@ -45,7 +45,7 @@
 - DB 설계 + ERD 작성 + 구현
 - Apple, Github OAuth 연결
 
-#### BE - CRU~~D~~ API
+#### BE - CRUD API
 - 이슈
     - 이슈 등록(저장)하기(post)
         - 작성자 | 제목 | 마일스톤 | 레이블 | 작성시간 
