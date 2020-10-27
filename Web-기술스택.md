@@ -8,6 +8,9 @@
 
 ## 프레임워크/라이브러리
 - React 
+  - React-router
+  - Context API
+  - Hooks API : useState, useReducer
 
 ## DB 
 - MySQL
