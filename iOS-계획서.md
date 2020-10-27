@@ -8,6 +8,8 @@
 ***
 
 ## 요구사항 (iOS)
+자세한 feature list 는 projects 확인!
+
 - 로그인 화면
     - GitHub / Apple OAuth 
     - 로그인 화면
