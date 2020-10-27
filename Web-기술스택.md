@@ -24,4 +24,6 @@
 
 ## 활용라이브러리
 - 웹팩
-- 바벨 
+- 바벨
+- JSS (CSS in JS) 라이브러리 미정 
+  - [참고](https://d0gf00t.tistory.com/22)
