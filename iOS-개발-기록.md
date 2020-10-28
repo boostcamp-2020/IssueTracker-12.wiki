@@ -14,9 +14,6 @@ xib를 재활용 하고 싶었으나 constraint가 잘 안되서 그냥 storyboa
 ### paddedLabel 구현
 ![스크린샷 2020-10-27 오후 10 37 45](https://user-images.githubusercontent.com/33716159/97309240-1b341280-18a5-11eb-87df-dfa9f125e8da.png)
 
-### Issue 모델 생성
-BE에서 결정한 구조를 바탕으로 임시로 IssueModel 생성
-
 ## 20201028(수)
 ### IssueDetail 화면 구현      
 ![스크린샷 2020-10-28 오후 4 14 31](https://user-images.githubusercontent.com/33716159/97403979-b2967580-1938-11eb-9617-5806629b5f12.png)
@@ -27,7 +24,8 @@ BE에서 결정한 구조를 바탕으로 임시로 IssueModel 생성
 conflict난 부분들을 수정하여 merge하는데 시간이 꽤 오래 걸렸다.   
 <img width="536" alt="스크린샷 2020-10-28 오후 2 45 29" src="https://user-images.githubusercontent.com/33716159/97403854-7fec7d00-1938-11eb-9c05-ade32b00c8c9.png">
 
-
+### Issue 모델 생성
+BE에서 결정한 구조를 바탕으로 임시로 IssueModel 생성
 
 
 
