@@ -1,5 +1,5 @@
 ``` 
-src
+server
 |   app.js          # App entry point
 ├───config          # Environment variables and configs
 │   ├───db_connection.js
