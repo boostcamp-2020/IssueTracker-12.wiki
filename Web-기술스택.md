@@ -1,29 +1,26 @@
 ## 개발환경
 - Visual Studio Code 
-- ?
 
 ## 언어
 - Node.js 
 - ES6
 
 ## 프레임워크/라이브러리
-- React 
+- React
   - React-router
   - Context API
   - Hooks API : useState, useReducer
 
 ## DB 
 - MySQL
-- Sequelize?
-- MySQL2?
+  - MySQL2
 
 ## 배포
-- nCloud?
-- heroku?
+- nCloud
 
 ## 아키텍처 패턴
-- MVC?
-- Observer?
+- MVC
+- Observer
 
 ## 활용라이브러리
 - 웹팩
