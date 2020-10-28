@@ -8,7 +8,8 @@ server
 │   ├───auth.js
 │   ├───comment.js
 │   ├───issue.js
-│   └───label.js
+│   ├───label.js
+│   └───milestone.js
 ├───route             # route controllers
 │   ├───index.js
 │   └───api
@@ -23,7 +24,10 @@ server
 │       ├───issue
 │       |   ├───controller.js
 │       |   └───index.js
-│       └───label
+│       ├───label
+│       |   ├───controller.js
+│       |   └───index.js
+│       └───milestone
 │           ├───controller.js
 │           └───index.js
 └───services        # All the business logic is here
