@@ -8,13 +8,13 @@
 - MVC
 
 ## 활용라이브러리
-- SwiftLint
+- SwiftLint.   
   pod 'SwiftLint'
-- Alamofire
+- Alamofire.   
   pod 'Alamofire', '~> 5.2'
-- SwipeCellKit
+- SwipeCellKit.   
   pod 'SwipeCellKit'
-- M13Checkbox
+- M13Checkbox.  
   pod 'M13Checkbox'
 
 
