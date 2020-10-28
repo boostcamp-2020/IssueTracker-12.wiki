@@ -17,3 +17,4 @@
 - [DB ERD, CRUD API 계획](https://github.com/boostcamp-2020/IssueTracker-12/wiki/DB-ERD,--CRUD-API-%EA%B3%84%ED%9A%8D)
 - [Web BE Project 구조](https://github.com/boostcamp-2020/IssueTracker-12/wiki/Web-BE-Project-Structure)
 - [SNS Login Logic, Auth 논의](https://github.com/boostcamp-2020/IssueTracker-12/wiki/SNS-Login-Logic,-Auth-%EB%85%BC%EC%9D%98)
+- [SNS Login Logic, Auth 논의](https://github.com/boostcamp-2020/IssueTracker-12/wiki/서버-권한-관리-방법)
