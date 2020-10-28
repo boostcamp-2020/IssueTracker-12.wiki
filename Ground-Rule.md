@@ -16,7 +16,8 @@ master | release | web-FE web-BE ios | hotfix | ios-login-성민 , iOS-auth, web
 
 #### PR
 - PR의 제목, 관련 이슈 및 위키, 내용, Why?을 적습니다.
-- 템플릿
+- 템플릿 
+- [참고](https://github.com/boostcamp-2020/IssueTracker-12/pull/35)
 ```
 # 제목
 ## 관련 이슈 및 위키
