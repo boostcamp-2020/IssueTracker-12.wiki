@@ -13,3 +13,6 @@ master | release | web-FE web-BE ios | hotfix | ios-login-성민 , iOS-auth, web
 
 #### 프로젝트/이슈관리 
   - 깃 프로젝트를 web-BE, web-FE, iOS 로 나누어 관리
+
+#### PR
+PR의 제목, 관련 이슈 및 위키, 내용, Why?
