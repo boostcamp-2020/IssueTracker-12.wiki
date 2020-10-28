@@ -9,6 +9,14 @@
 
 ## 활용라이브러리
 - SwiftLint
+  pod 'SwiftLint'
 - Alamofire
-- Kingfisher
+  pod 'Alamofire', '~> 5.2'
 - SwipeCellKit
+  pod 'SwipeCellKit'
+- M13Checkbox
+  pod 'M13Checkbox'
+
+
+
+  
