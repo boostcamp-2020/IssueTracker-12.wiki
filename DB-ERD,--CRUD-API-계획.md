@@ -61,3 +61,48 @@
     - SNS 로그인 
     - 로그아웃
     - 탈퇴 불가 
+
+
+#### Rest API Response Example
+``` json
+{ issue_list: [
+    {
+        issue_id: 123,
+        writer:"admin",
+        title:"my-title",
+        milestone: {
+            milestone_id : 12,
+            title : "milestone-title"
+        },
+        label: {
+            label_id: 123,
+            name: "label-name",
+            description: "label-description",
+            color: "#ffffff",
+        },
+        write_time:'2020-10-20 15:12:10',
+        is_opened: true,
+        is_assigned: true,
+        is_mentioned: true
+    }, 
+    {
+        issue_id: 1234,
+        writer:"admin",
+        title:"my-title",
+        milestone: {
+            milestone_id : 12,
+            title : "milestone-title"
+        },
+        label: {
+            label_id: 123,
+            name: "label-name",
+            description: "label-description",
+            color: "#ffffff",
+        },
+        write_time:'2020-10-20 15:12:40',
+        is_opened: true,
+        is_assigned: true,
+        is_mentioned: true
+    }
+]}
+```
