@@ -4,6 +4,7 @@
 ### Daily Scrum
 - [Day2](https://github.com/boostcamp-2020/IssueTracker-12/wiki/20201027(%ED%99%94)-%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%8A%A4%ED%81%AC%EB%9F%BC)
 - [Day3](https://github.com/boostcamp-2020/IssueTracker-12/wiki/20201028(수)-데일리-스크럼)
+- [Day4](https://github.com/boostcamp-2020/IssueTracker-12/wiki/20201029(%EB%AA%A9)-%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%8A%A4%ED%81%AC%EB%9F%BC)
 
 ### 공통 
 - [Ground Rules](https://github.com/boostcamp-2020/IssueTracker-12/wiki/Ground-Rule)
