@@ -1,18 +1,8 @@
 # IssueTracker iOS
-## 20201026(월)
 ### 프로젝트 생성
 - SwiftLint 적용.   
 
 ## 20201027(화)
-### SwipeCellkit 추가
-![화면 녹화 2020-10-27 위치 오전 11 48 44](https://user-images.githubusercontent.com/33716159/97251041-800e4f00-184a-11eb-879c-66f0832c69df.gif)    
-delete, close버튼의 기능 구현은 추후 데이터구조 확정 후 구현
-### IssueListEdit화면에 TableView 추가 및 cell구현
-![화면 녹화 2020-10-27 위치 오후 6 54 59](https://user-images.githubusercontent.com/33716159/97286260-9fc36880-1886-11eb-9d2e-9152408e18ee.gif)      
-xib를 재활용 하고 싶었으나 constraint가 잘 안되서 그냥 storyboard로 구현 -> 추후 시간이 된다면 xib로 구현
-
-### paddedLabel 구현
-![스크린샷 2020-10-27 오후 10 37 45](https://user-images.githubusercontent.com/33716159/97309240-1b341280-18a5-11eb-87df-dfa9f125e8da.png)
 
 ## 20201028(수)
 ### IssueDetail 화면 구현      
@@ -87,6 +77,37 @@ $ git push
 
 ### 화면 구성
 <img width="357" alt="로그인" src="https://user-images.githubusercontent.com/28432479/97530263-15e5dd80-19f5-11eb-8a04-89d739bb1d2d.png" width="40%">
+
+## 3. Issue List
+### featureList (마지막 개발일 20201026(월))
+- [x] Navigation ViewController로 생성 후, Tabbar embed
+- [x] 첫번째 Tab
+- [x] Issue List 화면 구성
+	- [x] 이슈 리스트 부분은 collection view 사용
+~~- [ ] Edit 화면과 공통된 cell 은 nib 파일로 만들어 재사용하기~~
+추후에 시간이 된다면.....
+	- [x] description 은 최대 2줄까지 가능
+	- [x] 마일스톤과 레이블은 버튼을 이용하여 라벨처럼 사용하기
+- [x] Edit 버튼 누르면 `4. Edit Issue List` 화면으로 이동
+- [x] 이슈 선택 시, `5. Issue Detail` 화면으로 이동
+- [ ] 하단의 + 버튼 누르면 `7. New Issue` 화면으로 이동
+- [ ] 왼쪽 상단 Filter 버튼 누르면 `8. Filter` 화면으로 이동
+
+**선택사항**
+- [ ] 이슈를 우에서 좌로 드래그 시, Delete 와 Close 버튼 표시하기
+	- [x] SwipeCellKit
+	[GitHub - SwipeCellKit/SwipeCellKit: Swipeable UITableViewCell](https://github.com/SwipeCellKit/SwipeCellKit)
+	- [ ] Delete : 빨간색, 선택 시 해당 이슈 제거
+	- [ ] Close : 초록색, 선택 시 해당 이슈 닫기
+![화면 녹화 2020-10-27 위치 오전 11 48 44](https://user-images.githubusercontent.com/33716159/97251041-800e4f00-184a-11eb-879c-66f0832c69df.gif)    
+delete, close버튼의 기능 구현은 추후 데이터구조 확정 후 구현
+
+### IssueListEdit화면에 TableView 추가 및 cell구현
+![화면 녹화 2020-10-27 위치 오후 6 54 59](https://user-images.githubusercontent.com/33716159/97286260-9fc36880-1886-11eb-9d2e-9152408e18ee.gif)      
+xib를 재활용 하고 싶었으나 constraint가 잘 안되서 그냥 storyboard로 구현 -> 추후 시간이 된다면 xib로 구현
+
+### paddedLabel 구현
+![스크린샷 2020-10-27 오후 10 37 45](https://user-images.githubusercontent.com/33716159/97309240-1b341280-18a5-11eb-87df-dfa9f125e8da.png){: width="200"}
 
 
 ## 5. Issue Detail
@@ -173,4 +194,13 @@ else { return }
 attributeFloatingPanel.set(contentViewController: attributeVC)
 attributeFloatingPanel.addPanel(toParent: self)
 ```
+
+7. New Issue / Edit Issue
+8. Filter
+9. Label
+10. Add Label / Edit Label
+11. MileStone
+12. Add MileStone / Edit MileStone
+13. Setting
+14. 도전기능
 
