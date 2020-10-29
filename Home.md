@@ -24,3 +24,4 @@
 - [SNS Login Logic, Auth 논의](https://github.com/boostcamp-2020/IssueTracker-12/wiki/SNS-Login-Logic,-Auth-%EB%85%BC%EC%9D%98)
 - [서버 권한 관리 방법](https://github.com/boostcamp-2020/IssueTracker-12/wiki/서버-권한-관리-방법)
 - [npm](https://github.com/boostcamp-2020/IssueTracker-12/wiki/npm)
+- [React 학습 참고자료](https://github.com/boostcamp-2020/IssueTracker-12/wiki/React-%ED%95%99%EC%8A%B5-%EC%B0%B8%EA%B3%A0%EC%9E%90%EB%A3%8C)
