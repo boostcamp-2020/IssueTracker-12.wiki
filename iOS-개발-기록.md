@@ -2,8 +2,6 @@
 ### 프로젝트 생성
 - SwiftLint 적용.   
 
-## 20201027(화)
-
 ## 20201028(수)
 ### IssueDetail 화면 구현      
 ![스크린샷 2020-10-28 오후 4 14 31](https://user-images.githubusercontent.com/33716159/97403979-b2967580-1938-11eb-9617-5806629b5f12.png)
@@ -99,7 +97,8 @@ $ git push
 	[GitHub - SwipeCellKit/SwipeCellKit: Swipeable UITableViewCell](https://github.com/SwipeCellKit/SwipeCellKit)
 	- [ ] Delete : 빨간색, 선택 시 해당 이슈 제거
 	- [ ] Close : 초록색, 선택 시 해당 이슈 닫기
-![화면 녹화 2020-10-27 위치 오전 11 48 44](https://user-images.githubusercontent.com/33716159/97251041-800e4f00-184a-11eb-879c-66f0832c69df.gif)      
+     
+![화면 녹화 2020-10-27 위치 오전 11 48 44](https://user-images.githubusercontent.com/33716159/97251041-800e4f00-184a-11eb-879c-66f0832c69df.gif)       
 delete, close버튼의 기능 구현은 추후 데이터구조 확정 후 구현
 
 ### IssueListEdit화면에 TableView 추가 및 cell구현
