@@ -1,18 +1,9 @@
 # IssueTracker iOS
+
+## 0. Git / 기타 문제
 ### 프로젝트 생성
 - SwiftLint 적용.   
 
-## 20201028(수)
-### IssueDetail 화면 구현      
-![스크린샷 2020-10-28 오후 4 14 31](https://user-images.githubusercontent.com/33716159/97403979-b2967580-1938-11eb-9617-5806629b5f12.png)
-      
-
-### Issue 모델 생성
-BE에서 결정한 구조를 바탕으로 임시로 IssueModel 생성
-
-
-
-## 0. Git / 기타 문제
 ### gitIgnore
 [gitignore.io - 자신의 프로젝트에 꼭 맞는 .gitignore 파일을 만드세요](https://www.toptal.com/developers/gitignore)
 
