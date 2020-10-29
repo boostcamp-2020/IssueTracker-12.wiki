@@ -65,6 +65,7 @@ $ git push
 
 ### Storyboard Error
 <img width="536" alt="스크린샷 2020-10-28 오후 2 45 29" src="https://user-images.githubusercontent.com/33716159/97403854-7fec7d00-1938-11eb-9c05-ade32b00c8c9.png">
+
 충돌 문제를 해결 중, 스토리 보드에 문제가 생겨 다음 에러창과 함께 스토리보드가 열리지 않는 문제 발생
 - 스토리 보드를 코드로 확인하는 방법
 : Storyboard 우클릭 -> Open As -> Source Code
@@ -99,6 +100,7 @@ $ git push
 - [ ] Edit 버튼 클릭 시,  `7. Edit Issue` 화면으로 이동
 
 ### 화면 구성
+
 <img src="https://user-images.githubusercontent.com/28432479/97283992-d8ae0e00-1883-11eb-84e7-b835973db670.png"  width="40%">
 
 - 이슈 내용은 상단 고정
@@ -109,11 +111,14 @@ $ git push
 	- [ ] 우측 상단에도 버튼 추가적으로 필요
 
 ### 댓글 길이에 따른 셀 사이즈 지정
+
 <img width="649" alt="스크린샷 2020-10-28 오후 6 14 52" src="https://user-images.githubusercontent.com/28432479/97531755-3499a380-19f8-11eb-8ebb-dab85f51306d.png">
+
 - TextView 에 내용을 실시간으로 입력하는 것이 아닌 저장된 데이터를 가져오는 방식
 - 현재 텍스트 뷰에 있는 내용에 따라 텍스트 뷰의 크기를 측정하고
 : [TextView — sizeThatFits](https://developer.apple.com/documentation/uikit/uiview/1622625-sizethatfits)
 - 높이에 해당하는 오토레이아웃 값을 수정하는 방식
+
 ```swift
 // 현재 텍스트 뷰의 width
 let width = commentTextView.frame.width
