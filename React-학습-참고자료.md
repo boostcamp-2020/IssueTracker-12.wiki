@@ -10,7 +10,7 @@
 ### 2. React Hook
 > [What is ReactHook?](https://github.com/JungSWon/JavaScript/blob/master/05_01_React-by-Nomad/03-01.React-Hook-Intro.md) <br>
 > [NomadCoder - ReactHook](https://nomadcoders.co/react-hooks-introduction) <br>
-> [실습 Repo](https://nomadcoders.co/react-hooks-introduction)
+> [실습 Repo](https://github.com/JungSWon/React_Hooks)
 
 #### 강의 소개
 > 실전형 리액트 훅 10개를 알아본다.
