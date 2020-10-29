@@ -29,3 +29,142 @@ BE에서 결정한 구조를 바탕으로 임시로 IssueModel 생성
 
 
 
+## 0. Git / 기타 문제
+### gitIgnore
+[gitignore.io - 자신의 프로젝트에 꼭 맞는 .gitignore 파일을 만드세요](https://www.toptal.com/developers/gitignore)
+
+**사용한 Keyword**
+- Xcode
+- Swift
+- CocoaPods
+- MacOS
+
+Github에 Push 했는데 새로운 gitignore 를 다시 적용하고 싶을 때,
+```powershell
+$ git rm -r --cached . 
+$ git add . 
+$ git commit -m "Apply .gitignore" 
+$ git push
+```
+
+### GitHub에 올리는 이미지 사이즈
+다음과 같은 형식으로 작성
+`<img src=“/img/myImg.png” width="40%">`
+
+### Conflict 문제
+- PR Merge 시, 충돌 발생 시, Github Web Editor 를 통해 파일 내용을 직접 수정할 수 있음
+- git status 명령어를 통해 파일 수정가능
+- <<<<<<<’ 부터 ‘=======‘ 사이의 구간 : 현재 체크 아웃된 파일의 내용
+- ‘=======‘ 부터 ‘>>>>>>> ’ 사이의 구간 : 병합하려는 대상인 브랜치의 코드 내용
+
+파일 수정 시, 코드 내용을 제외한 특수 기호 등은 제거해주어야 함!
+
+**참고.**
+- [How to Resolve Common Github Merge Conflicts - Rollout](https://rollout.io/blog/resolve-github-merge-conflicts/)
+- [branch 병합 시 충돌해결 - 지옥에서 온 Git](https://opentutorials.org/module/2676/15275)
+
+### Storyboard Error
+[image:7BFD49B8-DB6A-4F2E-A0A1-48031E855346-9983-0000D11B1E560F2A/storyboardError.png]
+충돌 문제를 해결 중, 스토리 보드에 문제가 생겨 다음 에러창과 함께 스토리보드가 열리지 않는 문제 발생
+- 스토리 보드를 코드로 확인하는 방법
+: Storyboard 우클릭 -> Open As -> Source Code
+-> 문제가 발생하는 부분 수정하기
+
+## 1. Login
+### Feature List
+- [x] 로그인 화면 구성
+- [ ] GitHub OAuth 지원
+- [ ] Apple OAuth 지원
+- [ ] 인증 되고 나면 `3. Issue List` 화면으로 이동
+- [ ] 앱 시작 시, 이미 발행한 OAuth 토큰이 있는 경우, 로그인 화면 생략 후 바로 `3. Issue List` 화면으로 표시
+- [ ] 아이디 : 최소 6자리 ~ 16자리 입력 가능
+- [ ] 비밀번호 : 최소 6자리 ~ 12자리 입력 가능
+
+**선택 사항**
+- [ ] 아이디, 비밀번호 입력 후, 로그인 기능
+- [ ] 회원 가입 버튼 누를 시, `2. Join` 화면으로 이동
+
+### 화면 구성
+[image:3FD86D05-8809-4A77-8D9B-076342F4A411-1824-000003E3727E44BF/로그인.png]
+
+
+## 5. Issue Detail
+### Feature List
+- [ ] 이슈 상세 화면 구성
+	- [x] 이슈 카드는 상단 고정
+	- [x] 댓글들은 table view 이용
+	- [x] 댓글은 scroll 가능
+		- [ ] 댓글에서 이모티콘 추가 기능은 선택
+- [x] ViewController 및 TableViewCell 파일 연결
+- [ ] Edit 버튼 클릭 시,  `7. Edit Issue` 화면으로 이동
+
+### 화면 구성
+[image:AAFB8A94-9F20-4F0F-B06C-50492CA65FFF-9983-0000A5C00B5F7794/Simulator Screen Shot - iPhone 11 - 2020-10-27 at 18.05.40.png]
+
+- 이슈 내용은 상단 고정
+- 아래는 Scroll view에 table view를 추가함
+	- 각 셀 간격을 나타내는 효과를 위해 아래에 view 를 하나 더 넣음
+	- [x] 코멘트 내용이 들어갈 부분은 TextView 로 구현해두었는데, 글자 수가 길어지는 경우 셀 길이가 길어져야 함
+	- [ ] 하단 버튼은 이모티콘 버튼 들어가는 부분
+	- [ ] 우측 상단에도 버튼 추가적으로 필요
+
+### 댓글 길이에 따른 셀 사이즈 지정
+[image:D55277B0-61C6-4B49-8269-22E36DF94626-9983-0000D039663EE910/스크린샷 2020-10-28 오후 6.14.52.png]
+- TextView 에 내용을 실시간으로 입력하는 것이 아닌 저장된 데이터를 가져오는 방식
+- 현재 텍스트 뷰에 있는 내용에 따라 텍스트 뷰의 크기를 측정하고
+: [TextView — sizeThatFits](https://developer.apple.com/documentation/uikit/uiview/1622625-sizethatfits)
+- 높이에 해당하는 오토레이아웃 값을 수정하는 방식
+```swift
+// 현재 텍스트 뷰의 width
+let width = commentTextView.frame.width
+// sizeThatFits : 가장 적합한 사이즈를 반환
+// 해당 폰트에 맞는 사이즈로 계산 됨
+let newSize = commentTextView.sizeThatFits(CGSize(width: width, height: .infinity))
+// constraints 에 접근하는 것이 불가함
+// 따라서 forEach 를 이용해 height 값을 변경해줘야 함
+commentTextView.constraints.forEach { (constraint) in
+    if constraint.firstAttribute == .height {
+        constraint.constant = newSize.height
+    }
+}
+```
+
+**참고.**
+- [Swift 4: Easy Trick to Auto Sizing UITextView in Real Time - YouTube](https://www.youtube.com/watch?v=0Jb29c22xu8)
+- [iOS UITextView 높이를 동적으로 조절하기](https://baked-corn.tistory.com/83)
+
+## 6. Issue Detail Floating Panel
+### Feature List
+- [x] Floating Panel 구현 방법 학습
+[Create Floating Panel Controller in App (Swift 5) - Xcode 11 - YouTube](https://www.youtube.com/watch?v=bmYgQvfkk_w)
+- [x] 하단 메뉴 화면 구성
+- [ ] 댓글 추가 버튼 클릭  시, 댓글 작성 화면 -> How?
+- [ ] 상 하 버튼 클릭 시, 댓글 스크롤 기능
+	- [ ] 더이상 댓글이 없는 경우 스크롤 하지 않음
+- [ ] 담당자, 레이블, 마일스톤 Edit 버튼 누를 시, 각각 목록 화면 보여주고 선택 가능 -> How? Pop up 형태?
+- [ ] close issue 버튼 클릭 시, 이슈 닫기
+
+### 화면 구성
+[image:B888C237-D5AF-452B-B4C1-E8AD7DA27CF7-1824-000003701232DC1B/스크린샷 2020-10-29 오후 2.28.08.png]
+- Issue Detail 화면을 띄웠을 때, 두번째 이미지가 디폴트 위치
+	- [ ] 첫번째 이미지 위치로 변경
+- [ ] view 의 코너 radius 설정
+- [ ] 하단 바 제거하기
+
+### 특정 ViewController 에 Floating Panel 띄우기
+- Floating Panel Pod install 하기
+`pod 'FloatingPanel'`
+[GitHub - SCENEE/FloatingPanel: A clean and easy-to-use floating panel UI component for iOS](https://github.com/SCENEE/FloatingPanel#cocoapods)
+- 다른 View Controller 와 마찬가지로 View Controller 에 화면 구성 및 UIViewController 연결
+- Floating Panel 을 띄우고자 하는 ViewController에서 Floating Panel `import`  및 `FloatingPanelControllerDelegate` 채택
+```swift
+let attributeFloatingPanel = FloatingPanelController()
+attributeFloatingPanel.delegate = self
+
+guard let attributeVC = storyboard?.instantiateViewController(identifier: IssueAttributeFloatingViewController.reuseIdentifier) as? IssueAttributeFloatingViewController
+else { return }
+
+attributeFloatingPanel.set(contentViewController: attributeVC)
+attributeFloatingPanel.addPanel(toParent: self)
+```
+
