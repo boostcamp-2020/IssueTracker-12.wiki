@@ -72,7 +72,8 @@ $ git push
 <img width="357" alt="로그인" src="https://user-images.githubusercontent.com/28432479/97530263-15e5dd80-19f5-11eb-8a04-89d739bb1d2d.png" width="40%">
 
 ## 3. Issue List
-### featureList (마지막 개발일 20201026(월))
+(마지막 수정일 2020-10-26 (월) 박성민)
+### featureList 
 - [x] Navigation ViewController로 생성 후, Tabbar embed
 - [x] 첫번째 Tab
 - [x] Issue List 화면 구성
@@ -97,10 +98,11 @@ $ git push
 delete, close버튼의 기능 구현은 추후 데이터구조 확정 후 구현
 
 ## 4. Edit Issue List
+(마지막 수정일 2020-10-27 (화) 박성민)
 ### Feature List
 - [x] 이슈 다중 선택 가능
 - [x] 전체 선택 가능
-	-[x] SelectAll, DeselectAll
+    -[x] SelectAll, DeselectAll
 - [x] cancel 시 아무 조건 없이 IssueList 화면으로 돌아감
 
 ### IssueListEdit화면에 TableView 추가 및 cell구현
@@ -109,8 +111,6 @@ xib를 재활용 하고 싶었으나 constraint가 잘 안되서 그냥 storyboa
 
 ### paddedLabel 구현
 <img src="https://user-images.githubusercontent.com/33716159/97309240-1b341280-18a5-11eb-87df-dfa9f125e8da.png"  width="40%">
-
-
 
 ## 5. Issue Detail
 ### Feature List
