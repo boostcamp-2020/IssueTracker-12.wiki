@@ -49,7 +49,7 @@ $ git push
 
 ### GitHub에 올리는 이미지 사이즈
 다음과 같은 형식으로 작성
-`<img src=“/img/myImg.png” width="40%">`
+`<img src="/img/myImg.png" width="40%">`
 
 ### Conflict 문제
 - PR Merge 시, 충돌 발생 시, Github Web Editor 를 통해 파일 내용을 직접 수정할 수 있음
@@ -64,7 +64,7 @@ $ git push
 - [branch 병합 시 충돌해결 - 지옥에서 온 Git](https://opentutorials.org/module/2676/15275)
 
 ### Storyboard Error
-[image:7BFD49B8-DB6A-4F2E-A0A1-48031E855346-9983-0000D11B1E560F2A/storyboardError.png]
+<img width="536" alt="스크린샷 2020-10-28 오후 2 45 29" src="https://user-images.githubusercontent.com/33716159/97403854-7fec7d00-1938-11eb-9c05-ade32b00c8c9.png">
 충돌 문제를 해결 중, 스토리 보드에 문제가 생겨 다음 에러창과 함께 스토리보드가 열리지 않는 문제 발생
 - 스토리 보드를 코드로 확인하는 방법
 : Storyboard 우클릭 -> Open As -> Source Code
@@ -85,7 +85,7 @@ $ git push
 - [ ] 회원 가입 버튼 누를 시, `2. Join` 화면으로 이동
 
 ### 화면 구성
-[image:3FD86D05-8809-4A77-8D9B-076342F4A411-1824-000003E3727E44BF/로그인.png]
+<img width="357" alt="로그인" src="https://user-images.githubusercontent.com/28432479/97530263-15e5dd80-19f5-11eb-8a04-89d739bb1d2d.png" width="40%">
 
 
 ## 5. Issue Detail
@@ -99,7 +99,7 @@ $ git push
 - [ ] Edit 버튼 클릭 시,  `7. Edit Issue` 화면으로 이동
 
 ### 화면 구성
-[image:AAFB8A94-9F20-4F0F-B06C-50492CA65FFF-9983-0000A5C00B5F7794/Simulator Screen Shot - iPhone 11 - 2020-10-27 at 18.05.40.png]
+<img src="https://user-images.githubusercontent.com/28432479/97283992-d8ae0e00-1883-11eb-84e7-b835973db670.png"  width="40%">
 
 - 이슈 내용은 상단 고정
 - 아래는 Scroll view에 table view를 추가함
@@ -109,7 +109,7 @@ $ git push
 	- [ ] 우측 상단에도 버튼 추가적으로 필요
 
 ### 댓글 길이에 따른 셀 사이즈 지정
-[image:D55277B0-61C6-4B49-8269-22E36DF94626-9983-0000D039663EE910/스크린샷 2020-10-28 오후 6.14.52.png]
+<img width="649" alt="스크린샷 2020-10-28 오후 6 14 52" src="https://user-images.githubusercontent.com/28432479/97531755-3499a380-19f8-11eb-8ebb-dab85f51306d.png">
 - TextView 에 내용을 실시간으로 입력하는 것이 아닌 저장된 데이터를 가져오는 방식
 - 현재 텍스트 뷰에 있는 내용에 따라 텍스트 뷰의 크기를 측정하고
 : [TextView — sizeThatFits](https://developer.apple.com/documentation/uikit/uiview/1622625-sizethatfits)
@@ -145,7 +145,7 @@ commentTextView.constraints.forEach { (constraint) in
 - [ ] close issue 버튼 클릭 시, 이슈 닫기
 
 ### 화면 구성
-[image:B888C237-D5AF-452B-B4C1-E8AD7DA27CF7-1824-000003701232DC1B/스크린샷 2020-10-29 오후 2.28.08.png]
+<img width="873" alt="스크린샷 2020-10-29 오후 2 28 08" src="https://user-images.githubusercontent.com/28432479/97529314-fd74c380-19f2-11eb-8bcd-d1c0d47475bf.png">
 - Issue Detail 화면을 띄웠을 때, 두번째 이미지가 디폴트 위치
 	- [ ] 첫번째 이미지 위치로 변경
 - [ ] view 의 코너 radius 설정
