@@ -116,7 +116,7 @@ $ git push
 
 - TextView 에 내용을 실시간으로 입력하는 것이 아닌 저장된 데이터를 가져오는 방식
 - 현재 텍스트 뷰에 있는 내용에 따라 텍스트 뷰의 크기를 측정하고
-: [TextView — sizeThatFits](https://developer.apple.com/documentation/uikit/uiview/1622625-sizethatfits)
+	- [TextView — sizeThatFits](https://developer.apple.com/documentation/uikit/uiview/1622625-sizethatfits)
 - 높이에 해당하는 오토레이아웃 값을 수정하는 방식
 
 ```swift
@@ -141,7 +141,7 @@ commentTextView.constraints.forEach { (constraint) in
 ## 6. Issue Detail Floating Panel
 ### Feature List
 - [x] Floating Panel 구현 방법 학습
-[Create Floating Panel Controller in App (Swift 5) - Xcode 11 - YouTube](https://www.youtube.com/watch?v=bmYgQvfkk_w)
+	- [Create Floating Panel Controller in App (Swift 5) - Xcode 11 - YouTube](https://www.youtube.com/watch?v=bmYgQvfkk_w)
 - [x] 하단 메뉴 화면 구성
 - [ ] 댓글 추가 버튼 클릭  시, 댓글 작성 화면 -> How?
 - [ ] 상 하 버튼 클릭 시, 댓글 스크롤 기능
@@ -151,6 +151,7 @@ commentTextView.constraints.forEach { (constraint) in
 
 ### 화면 구성
 <img width="873" alt="스크린샷 2020-10-29 오후 2 28 08" src="https://user-images.githubusercontent.com/28432479/97529314-fd74c380-19f2-11eb-8bcd-d1c0d47475bf.png">
+
 - Issue Detail 화면을 띄웠을 때, 두번째 이미지가 디폴트 위치
 	- [ ] 첫번째 이미지 위치로 변경
 - [ ] view 의 코너 radius 설정
@@ -158,8 +159,8 @@ commentTextView.constraints.forEach { (constraint) in
 
 ### 특정 ViewController 에 Floating Panel 띄우기
 - Floating Panel Pod install 하기
-`pod 'FloatingPanel'`
-[GitHub - SCENEE/FloatingPanel: A clean and easy-to-use floating panel UI component for iOS](https://github.com/SCENEE/FloatingPanel#cocoapods)
+	- `pod 'FloatingPanel'`
+	- [GitHub - SCENEE/FloatingPanel: A clean and easy-to-use floating panel UI component for iOS](https://github.com/SCENEE/FloatingPanel#cocoapods)
 - 다른 View Controller 와 마찬가지로 View Controller 에 화면 구성 및 UIViewController 연결
 - Floating Panel 을 띄우고자 하는 ViewController에서 Floating Panel `import`  및 `FloatingPanelControllerDelegate` 채택
 ```swift
