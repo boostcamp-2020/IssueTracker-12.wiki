@@ -16,7 +16,7 @@
   `pod 'SwipeCellKit'`
 - M13Checkbox.  
  `pod 'M13Checkbox'`
-- Floating Panel
+- Floating Panel.  
  `pod 'FloatingPanel'`
 
 
