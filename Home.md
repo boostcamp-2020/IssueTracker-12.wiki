@@ -1,19 +1,19 @@
-### Weekly Meeting 
+### 🍎 Weekly Meeting 
 - [Week1](https://github.com/boostcamp-2020/IssueTracker-12/wiki/Week1-%EB%85%BC%EC%9D%98%EC%82%AC%ED%95%AD)
 
-### Daily Scrum
+### 🍎 Daily Scrum
 - [Day2](https://github.com/boostcamp-2020/IssueTracker-12/wiki/20201027(%ED%99%94)-%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%8A%A4%ED%81%AC%EB%9F%BC)
 - [Day3](https://github.com/boostcamp-2020/IssueTracker-12/wiki/20201028(수)-데일리-스크럼)
 - [Day4](https://github.com/boostcamp-2020/IssueTracker-12/wiki/20201029(%EB%AA%A9)-%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%8A%A4%ED%81%AC%EB%9F%BC)
 
-### 공통 
+### 🔥 공통 
 - [Ground Rules](https://github.com/boostcamp-2020/IssueTracker-12/wiki/Ground-Rule)
 
-### iOS
+### 🔥 iOS
 - [iOS 계획서](https://github.com/boostcamp-2020/IssueTracker-12/wiki/iOS-%EA%B3%84%ED%9A%8D%EC%84%9C) 
 - [iOS 기술스택](https://github.com/boostcamp-2020/IssueTracker-12/wiki/iOS-%EA%B8%B0%EC%88%A0%EC%8A%A4%ED%83%9D)
 
-### Web
+### 🔥 Web
 #### Web Planning
 - [Web 기술스택](https://github.com/boostcamp-2020/IssueTracker-12/wiki/Web-%EA%B8%B0%EC%88%A0%EC%8A%A4%ED%83%9D)
 - [DB ERD, CRUD API 계획](https://github.com/boostcamp-2020/IssueTracker-12/wiki/DB-ERD,--CRUD-API-%EA%B3%84%ED%9A%8D)
