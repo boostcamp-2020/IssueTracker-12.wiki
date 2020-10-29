@@ -9,14 +9,15 @@
 
 ## 활용라이브러리
 - SwiftLint.   
-  pod 'SwiftLint'
+  `pod 'SwiftLint'`
 - Alamofire.   
-  pod 'Alamofire', '~> 5.2'
+  `pod 'Alamofire', '~> 5.2'`
 - SwipeCellKit.   
-  pod 'SwipeCellKit'
+  `pod 'SwipeCellKit'`
 - M13Checkbox.  
-  pod 'M13Checkbox'
-
+ `pod 'M13Checkbox'`
+- Floating Panel
+ `pod 'FloatingPanel'`
 
 
   
