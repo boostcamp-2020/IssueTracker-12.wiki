@@ -12,6 +12,7 @@
 ### 🔥 iOS
 - [iOS 계획서](https://github.com/boostcamp-2020/IssueTracker-12/wiki/iOS-%EA%B3%84%ED%9A%8D%EC%84%9C) 
 - [iOS 기술스택](https://github.com/boostcamp-2020/IssueTracker-12/wiki/iOS-%EA%B8%B0%EC%88%A0%EC%8A%A4%ED%83%9D)
+- [iOS 개발 기록](https://github.com/boostcamp-2020/IssueTracker-12/wiki/iOS-%EA%B0%9C%EB%B0%9C-%EA%B8%B0%EB%A1%9D)
 
 ### 🔥 Web
 #### Web Planning
