@@ -28,5 +28,9 @@ npm i -D eslint
 eslint .
 ```
 명령어로 실행했을 때 eslint 명령어를 찾지 못하는 문제가 있었다.
-이 문제는 로컬로 eslint를 설치했을 때 eslint는 node_modules 안에 설치가 되기 때문에 global한 경로에서는 alias를 찾지 못하기 때문에 발생한 문제였다. 이를 해결하기 위해서 `npx eslint .` 명령어로 eslint를 실행시키면 됐다.
+이 문제는 로컬로 eslint를 설치했을 때 eslint는 node_modules 안에 설치가 되기 때문에 global한 경로에서는 alias를 찾지 못하기 때문에 발생한 문제였다. 이를 해결하기 위해서
+```
+npx eslint .
+``` 
+명령어로 eslint를 실행시키면 됐다.
 [참고 링크](https://geonlee.tistory.com/32)
