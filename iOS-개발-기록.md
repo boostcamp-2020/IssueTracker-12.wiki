@@ -188,12 +188,15 @@ attributeFloatingPanel.set(contentViewController: attributeVC)
 attributeFloatingPanel.addPanel(toParent: self)
 ```
 
-7. New Issue / Edit Issue
-8. Filter
-9. Label
-10. Add Label / Edit Label
-11. MileStone
-12. Add MileStone / Edit MileStone
-13. Setting
-14. 도전기능
+## 7. New Issue / Edit Issue
+## 8. Filter
+
+## 9. Label
+
+
+## 10. Add Label / Edit Label
+## 11. MileStone
+## 12. Add MileStone / Edit MileStone
+## 13. Setting
+## 14. 도전기능
 
