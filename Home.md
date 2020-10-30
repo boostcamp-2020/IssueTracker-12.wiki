@@ -10,6 +10,8 @@
 ### 🍎 피어세션
 - [week1](https://github.com/boostcamp-2020/IssueTracker-12/wiki/Week-1-%ED%94%BC%EC%96%B4%EC%84%B8%EC%85%98)
 
+### 🔥 팀 회고
+- [week1](https://github.com/boostcamp-2020/IssueTracker-12/wiki/Week1-%ED%8C%80%ED%9A%8C%EA%B3%A0)
 
 ### 🔥 공통 
 - [Ground Rules](https://github.com/boostcamp-2020/IssueTracker-12/wiki/Ground-Rule)
