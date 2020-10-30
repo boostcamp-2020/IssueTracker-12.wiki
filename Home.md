@@ -2,10 +2,11 @@
 - [Week1](https://github.com/boostcamp-2020/IssueTracker-12/wiki/Week1-%EB%85%BC%EC%9D%98%EC%82%AC%ED%95%AD)
 
 ### 🍎 Daily Scrum
-- [Day2](https://github.com/boostcamp-2020/IssueTracker-12/wiki/20201027(%ED%99%94)-%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%8A%A4%ED%81%AC%EB%9F%BC)
-- [Day3](https://github.com/boostcamp-2020/IssueTracker-12/wiki/20201028(수)-데일리-스크럼)
-- [Day4](https://github.com/boostcamp-2020/IssueTracker-12/wiki/20201029(%EB%AA%A9)-%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%8A%A4%ED%81%AC%EB%9F%BC)
-- [Day5](https://github.com/boostcamp-2020/IssueTracker-12/wiki/20201030(%EA%B8%88)-%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%8A%A4%ED%81%AC%EB%9F%BC)
+
+| 📌 Week1 | 📌 Week2 | 📌 Week3 |
+| ----- | ----- | ----- |
+| • ~~Day1~~ <br> • [Day2](https://github.com/boostcamp-2020/IssueTracker-12/wiki/20201027(%ED%99%94)-%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%8A%A4%ED%81%AC%EB%9F%BC) <br> • [Day3](https://github.com/boostcamp-2020/IssueTracker-12/wiki/20201028(수)-데일리-스크럼)  <br>  • [Day4](https://github.com/boostcamp-2020/IssueTracker-12/wiki/20201029(%EB%AA%A9)-%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%8A%A4%ED%81%AC%EB%9F%BC) <br> • [Day5](https://github.com/boostcamp-2020/IssueTracker-12/wiki/20201030(%EA%B8%88)-%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%8A%A4%ED%81%AC%EB%9F%BC) | • [Day1] <br> • [Day2]<br> • [Day3]<br> • [Day4]<br> • [Day5] | • [Day1] <br> • [Day2]<br> • [Day3]<br> • [Day4]<br> • [Day5] |
+
 
 ### 🔥 공통 
 - [Ground Rules](https://github.com/boostcamp-2020/IssueTracker-12/wiki/Ground-Rule)
