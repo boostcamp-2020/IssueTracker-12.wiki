@@ -214,11 +214,37 @@ attributeFloatingPanel.addPanel(toParent: self)
 
 #### 화면구성
 <img src="https://user-images.githubusercontent.com/33716159/97655440-6d915100-1aa8-11eb-9c9c-b8b1076e2a6b.png"  width="40%">
-<img src="https://user-images.githubusercontent.com/33716159/97655441-6e29e780-1aa8-11eb-9c0f-306c5d520139.png"  width="40%">
+<img src="https://user-images.githubusercontent.com/33716159/97655441-6e29e780-1aa8-11eb-9c0f-306c5d520139.png"  width="40%">      
 컬러픽커 실행시 UIColorPickerView에서 일부 오류가 있음 -> memory leak가 있으므로 추후 다른 라이브러리로 수정
 
 ## 11. MileStone
+### Feature List
+- [x] 세번째 Tab
+- [x] 마일스톤 화면 구성
+	- [x] 마일스톤 이름, 완료일, 진행율, 열린 이슈 및 닫힌 이슈 개수 표시
+	- [x] 마일스톤 설명은 한 줄만 표시
+- [x] 마일스톤 목록은 Collection view 사용
+- [x] + 버튼 누르면 `12. Add MileStone` 화면으로 이동
+- [x] 해당 마일스톤 선택 시, `12. Edit MileStone` 화면으로 이동
+#### 화면구성
+<img src="https://user-images.githubusercontent.com/33716159/97656417-c95cd980-1aaa-11eb-8fff-043e42b20083.png"  width="40%"> 
+
 ## 12. Add MileStone / Edit MileStone
+### Feature List
+- [x] pop up 형태로 구성
+- [ ] 수정 시, 기존 저장 내용 보여주기
+- [ ] 화면 구성
+	- [x] 제목
+	- [ ] 완료 날짜 (선택 사항. 안 넣어도 돼야 함)
+		- [ ] yyyy-mm-dd 형식에 맞는 문자열인지 판단
+		- [ ] 형식에 맞지 않는 경우 “완료날짜” 라벨을 빨간색으로 표시
+	- [x] 설명 (선택 사항. 안 넣어도 돼야 함)
+	- [x] 초기화 버튼 누르면 입력한 값 모두 초기화
+	- [ ] 저장 버튼 투르면 입력한 값 저장
+	- [x] x 버튼 누르면, 조건 없이 화면 닫기
+#### 화면 구성
+<img src="https://user-images.githubusercontent.com/33716159/97656422-c9f57000-1aaa-11eb-90ab-6ee2a97f16a7.png"  width="40%"> 
+
 ## 13. Setting
 ## 14. 도전기능
 
