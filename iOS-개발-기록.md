@@ -192,9 +192,31 @@ attributeFloatingPanel.addPanel(toParent: self)
 ## 8. Filter
 
 ## 9. Label
-
+### Feature List
+- [x] 두번 째 Tab
+- [x] 레이블 화면 구성
+	- [x] 레이블 설명은 한 줄 만 표시
+- [x] 레이블 목록은 Collection view 사용
+- [x] + 버튼 누르면 `10. Add Label`  화면으로 이동
+- [x] 해당 레이블 선택 시, `10. Edit Label` 화면으로 이동     
+#### 화면구성
+<img src="https://user-images.githubusercontent.com/33716159/97655436-6c602400-1aa8-11eb-9094-a3930fc243b4.png"  width="40%">
 
 ## 10. Add Label / Edit Label
+### Feature List
+- [x] pop up 형태로 구성
+- [ ] 수정 시, 기존 저장 내용 보여주기
+- [x] 제목, 설명, 색상 코드 입력 혹은 색상 선택 가능
+	- [ ] 리프레시 버튼 클릭 시, 랜덤하게 색상 코드와 색상 추천
+- [x] 초기화 버튼 클릭 시, 입력한 값 모두 초기화
+- [ ] 저장 버튼 클릭 시, 입력한 값 저장
+- [x] x 버튼 누르면, 조건 없이 화면 닫기
+
+#### 화면구성
+<img src="https://user-images.githubusercontent.com/33716159/97655440-6d915100-1aa8-11eb-9c9c-b8b1076e2a6b.png"  width="40%">
+<img src="https://user-images.githubusercontent.com/33716159/97655441-6e29e780-1aa8-11eb-9c0f-306c5d520139.png"  width="40%">
+컬러픽커 실행시 UIColorPickerView에서 일부 오류가 있음 -> memory leak가 있으므로 추후 다른 라이브러리로 수정
+
 ## 11. MileStone
 ## 12. Add MileStone / Edit MileStone
 ## 13. Setting
