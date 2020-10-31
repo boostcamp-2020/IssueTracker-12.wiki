@@ -214,8 +214,8 @@ attributeFloatingPanel.addPanel(toParent: self)
 
 #### 화면구성
 <img src="https://user-images.githubusercontent.com/33716159/97655440-6d915100-1aa8-11eb-9c9c-b8b1076e2a6b.png"  width="40%">
-<img src="https://user-images.githubusercontent.com/33716159/97772279-f97aaa00-1b88-11eb-83da-519a9b602ae7.png"  width="40%">         
-~~컬러픽커 실행시 UIColorPickerView에서 일부 오류가 있음 -> memory leak가 있으므로 추후 다른 라이브러리로 수정~~
+<img src="https://user-images.githubusercontent.com/33716159/97772279-f97aaa00-1b88-11eb-83da-519a9b602ae7.png"  width="40%"> <br>        
+~~컬러픽커 실행시 UIColorPickerView에서 일부 오류가 있음 -> memory leak가 있으므로 추후 다른 라이브러리로 수정~~    
 컬러픽커 제거 및 랜덤 색상 선택
 
 ## 11. MileStone
