@@ -351,7 +351,7 @@ attributeFloatingPanel.addPanel(toParent: self)
 - [ ] 완료 버튼 클릭 시, 작성 사항 저장 후, 화면 닫기
 
 
-```
+```swift
 // TextView에 markdown 렌더링된 AttributedString을 넣으니 그 설정이 남아있어서 아래와 같이 제거함
 private func removeAttribute() {
         let font = UIFont.systemFont(ofSize: 17)
