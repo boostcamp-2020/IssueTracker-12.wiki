@@ -51,7 +51,7 @@
     - 마일스톤 목록 가져오기
         - 번호(id) | 제목 | 완료일 | ~~open/close 이슈 개수~~
         - (참고) 이슈 open/close complete percent 계산 
-    - 마일스톤 수정(put) /api/milestone/[마일스톤번호]
+    - 마일스톤 수정(put) `/api/milestone/[마일스톤번호]`
         - 마일스톤 번호 | 제목 | 완료일 | 내용
     - 마일스톤 삭제(delete) `/api/milestone/[마일스톤번호]`
         - 마일스톤 번호에 해당하는 것 삭제
