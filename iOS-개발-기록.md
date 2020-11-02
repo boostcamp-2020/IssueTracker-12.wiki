@@ -48,8 +48,8 @@ $ git push
 ## 1. Login
 ### Feature List
 - [x] 로그인 화면 구성
-- [ ] GitHub OAuth 지원
-- [ ] Apple OAuth 지원
+- [x] GitHub OAuth 지원
+- [x] Apple OAuth 지원
 - [ ] 인증 되고 나면 `3. Issue List` 화면으로 이동
 - [ ] 앱 시작 시, 이미 발행한 OAuth 토큰이 있는 경우, 로그인 화면 생략 후 바로 `3. Issue List` 화면으로 표시
 - [ ] 아이디 : 최소 6자리 ~ 16자리 입력 가능
@@ -60,7 +60,149 @@ $ git push
 - [ ] 회원 가입 버튼 누를 시, `2. Join` 화면으로 이동
 
 ### 화면 구성
-<img width="357" alt="로그인" src="https://user-images.githubusercontent.com/28432479/97530263-15e5dd80-19f5-11eb-8a04-89d739bb1d2d.png" width="40%">
+<img width="357" alt="로그인" src="https://user-images.githubusercontent.com/28432479/97869681-36939780-1d55-11eb-91f8-3de3ac43e6ed.png">
+
+- [2020.10.29 View 초기 버전]
+- [2020.11.02 Login View 수정]
+
+
+[2020.11.02 Sign in with Apple/Github]
+### Sign in with Apple
+- `AuthenticationServices` import 하기 
+- `ASAuthorizationControllerDelegate` 및  `ASAuthorizationControllerPresentationContextProviding` 채택
+- AppleIDButton 만들기
+```swift
+let appleIDButton = ASAuthorizationAppleIDButton()
+appleIDButton.addTarget(self, action: #selector(handleAuthorizationAppleIDButtonPress), for: .touchUpInside)
+self.oAuthStackView.addArrangedSubview(appleIDButton)
+```
+: `Sign in with Apple` 은 Apple 에서 버튼 디자인까지 제공이 되는데
+: Sign in 버튼, black 색상, border 가 없는 것이 default 디자인
+
+- Apple Button 눌렀을 때, Action
+```swift
+@objc
+func handleAuthorizationAppleIDButtonPress() {
+  
+    let request = ASAuthorizationAppleIDProvider().createRequest()
+    request.requestedScopes = [.fullName, .email]
+    
+    let controller = ASAuthorizationController(authorizationRequests: [request])
+    controller.delegate = self
+    controller.presentationContextProvider = self
+    controller.performRequests()
+}
+```
+
+- `ASAuthorizationControllerDelegate` 
+```swift
+extension LoginViewController: ASAuthorizationControllerDelegate {
+    
+    // 성공 시, 인증 정보 반환
+    func authorizationController(controller: ASAuthorizationController, didCompleteWithAuthorization authorization: ASAuthorization) {
+        
+        switch authorization.credential {
+        case let appleIDCredential as ASAuthorizationAppleIDCredential:
+            let userIdentifier = appleIDCredential.user
+            let fullName = appleIDCredential.fullName
+            let email = appleIDCredential.email
+            
+        case let passwordCredential as ASPasswordCredential:
+            let userName = passwordCredential.user
+            let password = passwordCredential.password
+            
+        default:
+            break
+        }
+    }
+    
+    // 인증 에러
+    func authorizationController(controller: ASAuthorizationController, didCompleteWithError error: Error) {
+        
+        print(error)
+    }
+}
+```
+	- didCompleteWithAuthorization : 인증이 성공했을 때 호출
+	-> user(Identifier), fullName, email 값을 얻을 수 있음
+	- didCompleteWithError : 인증이 실패했을 때 호출
+
+- `ASAuthorizationControllerPresentationContextProviding`
+```swift
+extension LoginViewController: ASAuthorizationControllerPresentationContextProviding {
+    func presentationAnchor(for controller: ASAuthorizationController) -> ASPresentationAnchor {
+        return self.view.window!
+    }
+}
+```
+	- presentationAnchor : presentation context UI를 어디에 띄울지 적합한 View Anchor 반환
+	-> 일반적으로 view의 window를 반환함
+
+- capability 추가
+<img width="946" alt="스크린샷 2020-11-02 오후 8 31 52" src="https://user-images.githubusercontent.com/28432479/97869862-79556f80-1d55-11eb-953b-0d3cdbe88357.png">
+
+: Project 에서 `Signing & Capabilities` -> `+ Capability` -> `Sign in with apple` 검색 후 추가
+-> AppleLogin.entitlements 파일이 생김
+<img width="845" alt="스크린샷 2020-11-02 오후 8 34 07" src="https://user-images.githubusercontent.com/28432479/97869871-7a869c80-1d55-11eb-8469-d82fcbdeee58.png">
+
+- 실행 화면
+<img src="https://user-images.githubusercontent.com/28432479/97850297-2e2c6400-1d37-11eb-8eb4-969c4f843af8.png" width="40%">
+
+: `request.requestedScopes = [.fullName, .email]` 요청 범위에 fullName과 email을 요청했기 때문에 두 가지 정보가 나타나게 됨
+
+: 요청 가능한 옵션은 fullName, email 두 개 뿐 임
+
+**To-do**
+- [ ] 사용자의 Credentials State 확인하기
+
+**참고.**
+- [iOS 애플 로그인 사용해보기(Sign in with Apple) :: jinnify 기술 블로그](https://jinnify.tistory.com/72)
+- [Buttons - Sign in with Apple - Human Interface Guidelines - Apple Developer](https://developer.apple.com/design/human-interface-guidelines/sign-in-with-apple/overview/buttons/)
+- [Authentication Services Docs](https://developer.apple.com/documentation/authenticationservices)
+
+
+### Sign in with Github
+
+- [Sign in to GitHub · Register](https://github.com/settings/applications/new) 에서 깃헙 로그인을 사용할 앱 등록하기
+<img width="437" alt="스크린샷 2020-11-02 오후 8 59 41" src="https://user-images.githubusercontent.com/28432479/97870125-d9e4ac80-1d55-11eb-9e6b-8f7259b92dfc.png">
+
+	- Authorization callback URL : 사용자가 로그인 후 Authorize 버튼을 눌렀을 때, redirection 해주는 URL
+	
+- Register application 누르면 다음과 같은 화면을 볼 수 있음
+<img width="581" alt="스크린샷 2020-11-02 오후 9 02 12" src="https://user-images.githubusercontent.com/28432479/97870129-dbae7000-1d55-11eb-9bab-9398d74954d4.png">
+
+- Xcode -> Info -> URL Types 에서 `+` 버튼을 눌러 URL Scheme 등록하기
+<img width="1131" alt="스크린샷 2020-11-02 오후 4 25 21" src="https://user-images.githubusercontent.com/28432479/97870139-df41f700-1d55-11eb-999d-22da0841ab5e.png">
+
+- client  정보를 갖는 `GithubConstants` 구조체를 만들어 데이터를 저장
+
+**To-do**
+	- [ ] [보안이슈] Github API 를 통해 값을 가져오도록 변경하기
+
+- `LoginManager` 클래스 Singleton 으로 생성
+- `Alamofire` import
+(Podfile 에 추가하지 않았다면 추가 후, pod install)
+```swift
+func requestCode() {
+    let urlString = "https://github.com/login/oauth/authorize?client_id=\(GithubConstants.clientID)&scope=\(GithubConstants.scope)"
+    if let url = URL(string: urlString), UIApplication.shared.canOpenURL(url) {
+        UIApplication.shared.open(url)
+        
+        // redirect to scene
+    }
+}
+```
+
+- `Sign in with Github` 버튼이 눌렸을 때, 위 함수 호출하기
+
+- 실행 화면
+<img src="https://user-images.githubusercontent.com/28432479/97850326-3ab0bc80-1d37-11eb-97bd-5006a18ad6bb.png" width="40%">
+
+**참고.**
+- [Authorizing OAuth Apps - GitHub Docs](https://docs.github.com/en/free-pro-team@latest/developers/apps/authorizing-oauth-apps)
+- [iOS Github OAuth Access Token 얻기 (깃헙으로 로그인)](https://eunjin3786.tistory.com/211)
+- [How to add GitHub Login button to your iOS app using Swift | John Codeos](https://johncodeos.com/how-to-add-github-login-button-to-your-ios-app-using-swift/)
+
 
 ## 3. Issue List
 (마지막 수정일 2020-10-26 (월) 박성민)
