@@ -205,7 +205,7 @@ func requestCode() {
 
 
 ## 3. Issue List
-(마지막 수정일 2020-10-26 (월) 박성민)
+[마지막 수정일 2020.10.26]
 ### featureList 
 - [x] Navigation ViewController로 생성 후, Tabbar embed
 - [x] 첫번째 Tab
@@ -217,7 +217,7 @@ func requestCode() {
 	- [x] 마일스톤과 레이블은 버튼을 이용하여 라벨처럼 사용하기
 - [x] Edit 버튼 누르면 `4. Edit Issue List` 화면으로 이동
 - [x] 이슈 선택 시, `5. Issue Detail` 화면으로 이동
-- [ ] 하단의 + 버튼 누르면 `7. New Issue` 화면으로 이동
+- [x] 하단의 + 버튼 누르면 `7. New Issue` 화면으로 이동
 - [ ] 왼쪽 상단 Filter 버튼 누르면 `8. Filter` 화면으로 이동
 
 **선택사항**
@@ -231,7 +231,7 @@ func requestCode() {
 delete, close버튼의 기능 구현은 추후 데이터구조 확정 후 구현
 
 ## 4. Edit Issue List
-(마지막 수정일 2020-10-27 (화) 박성민)
+[마지막 수정일 2020.10.27]
 ### Feature List
 - [x] 이슈 다중 선택 가능
 - [x] 전체 선택 가능
@@ -253,7 +253,7 @@ xib를 재활용 하고 싶었으나 constraint가 잘 안되서 그냥 storyboa
 	- [x] 댓글은 scroll 가능
 		- [ ] 댓글에서 이모티콘 추가 기능은 선택
 - [x] ViewController 및 TableViewCell 파일 연결
-- [ ] Edit 버튼 클릭 시,  `7. Edit Issue` 화면으로 이동
+- [x] Edit 버튼 클릭 시,  `7. Edit Issue` 화면으로 이동
 
 ### 화면 구성
 
@@ -331,6 +331,38 @@ attributeFloatingPanel.addPanel(toParent: self)
 ```
 
 ## 7. New Issue / Edit Issue
+### Feature List
+- [x] Show 형태로 보여주기
+- [x] 이슈 작성 화면 구성하기
+- [x] Cancel 버튼 클릭 시, 화면 닫기
+- [x] 새 이슈 작성화면과 수정 화면은 동일 화면 구성
+- [ ] 상단 라벨
+	- [x] 새 이슈 : `새 이슈` 로 표시
+	- [ ] 수정 시 : `#1 이슈` 로 표시
+- [ ] 이슈 작성
+	- [ ] 세부 내용(코멘트)는 첫 댓글이 됨
+	- [x] 여러 줄 입력 가능
+	- [x] 마크다운 형태로 작성 가능
+	- [x] 미리보기 탭 선택 시, 마크다운 항목을 렌더링 해서 표시
+	- [ ] 세부 내용(코멘트) 작성란에서 선택 시, 메뉴 표시
+		- [ ] 메뉴에 Insert Photo 항목 표시
+		- [ ] 앨범에서 사진 선택하면 서버에 업로드
+		- [ ] 저장된 이미지 주소를 마크다운 형식으로 추가
+- [ ] 완료 버튼 클릭 시, 작성 사항 저장 후, 화면 닫기
+
+
+```
+//TextView에 markdown 렌더링된 AttributedString을 넣으니 그 설정이 남아있어서 아래와 같이 제거함
+private func removeAttribute() {
+        let font = UIFont.systemFont(ofSize: 17)
+        let attributes = [NSAttributedString.Key.font: font]
+        let removedAttributeString = NSMutableAttributedString(string: "remove attribute", attributes: attributes)
+        issueContentTextView.attributedText = removedAttributeString
+    }
+```
+#### 화면구성
+<img src="https://user-images.githubusercontent.com/33716159/97870890-f7664600-1d56-11eb-9f4c-078d3eab692f.gif">
+
 ## 8. Filter
 
 ## 9. Label
@@ -359,7 +391,7 @@ attributeFloatingPanel.addPanel(toParent: self)
 <img src="https://user-images.githubusercontent.com/33716159/97772279-f97aaa00-1b88-11eb-83da-519a9b602ae7.png"  width="40%">          
 
 ~~컬러픽커 실행시 UIColorPickerView에서 일부 오류가 있음 -> memory leak가 있으므로 추후 다른 라이브러리로 수정~~     
-컬러픽커 제거 및 랜덤 색상 선택 (2020-10-31)
+컬러픽커 제거 및 랜덤 색상 선택 [2020.10.31]
 
 ## 11. MileStone
 ### Feature List
