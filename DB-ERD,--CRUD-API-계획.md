@@ -26,22 +26,22 @@
 - 댓글
     - 댓글 등록(post) 
         - 작성자 | 내용 | 이슈번호(fk) | 작성시간 | 본문여부
-    - 댓글 가져오기(get)
+    - 댓글 가져오기(get) /api/issue/[이슈번호]/comments
         - 댓글 번호 | 작성자 | 내용 | 이슈번호(fk) | 작성시간 | 본문여부
-    - 댓글 수정(patch)
+    - 댓글 수정(patch) /api/issue/[이슈번호]/comments/[댓글번호]
         - 내용 
         - 댓글 작성자 본인만 수정 가능
-    - 댓글 삭제(delete)
+    - 댓글 삭제(delete) /api/issue/[이슈번호]/comments/[댓글번호]
         - 삭제 불가 
 
 - 레이블
-    - 레이블 저장하기(post)
+    - 레이블 저장하기(post) 
         - 이름 | 내용 | 색상
     - 레이블 목록 가져오기(get)
         - 레이블 번호 | 이름 | 내용 | 색상
-    - 레이블 삭제(delete)
+    - 레이블 삭제(delete) /api/label/[label번호]
         - 레이블 번호에 해당하는 것 삭제
-    - 레이블 수정(put)
+    - 레이블 수정(put) /api/label/[label번호]
         - 레이블 번호 | 이름 | 내용 | 색상
 
 - 마일스톤
@@ -49,17 +49,22 @@
         - 제목 | 완료일 (Optional- 연도.월.일) | 마일스톤 세부 내용
         - 마일스톤 open/close는 구현x 
     - 마일스톤 목록 가져오기
-        - 번호(id) | 제목 | 완료일 | open/close 이슈 개수
+        - 번호(id) | 제목 | 완료일 | ~~open/close 이슈 개수~~
         - (참고) 이슈 open/close complete percent 계산 
-    - 마일스톤 수정(put)
+    - 마일스톤 수정(put) /api/milestone/[마일스톤번호]
         - 마일스톤 번호 | 제목 | 완료일 | 내용
-    - 마일스톤 삭제(delete)
+    - 마일스톤 삭제(delete) /api/milestone/[마일스톤번호]
         - 마일스톤 번호에 해당하는 것 삭제
 
 - 유저 
     - ~~회원가입~~
-    - SNS 로그인 
-    - 로그아웃
+    - SNS 로그인
+       1. 프론트에서 SNS 로그인 해서 username 받아온다.
+       2. 프론트에서 백엔드로 username, social 확인 api 호출 GET /api/auth/:social/:username
+       3. 백엔드에서 username, social이 있다는 응답이 오면 프론트에서 토큰을 만든다.
+       4. 프론트에서 다른 api 요청 보낼 때 토큰을 포함해서 api 요청을 보낸다.
+    - 로그아웃 -> 프론트
+       1. 프론트에서 토큰 삭제
     - 탈퇴 불가 
 
 
