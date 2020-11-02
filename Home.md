@@ -15,6 +15,7 @@
 
 ### 🔥 공통 
 - [Ground Rules](https://github.com/boostcamp-2020/IssueTracker-12/wiki/Ground-Rule)
+- [API 문서](https://documenter.getpostman.com/view/11270020/TVYM3v8z)
 
 ### 🔥 iOS
 - [iOS 계획서](https://github.com/boostcamp-2020/IssueTracker-12/wiki/iOS-%EA%B3%84%ED%9A%8D%EC%84%9C) 
