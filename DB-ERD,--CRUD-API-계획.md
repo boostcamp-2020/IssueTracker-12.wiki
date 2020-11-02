@@ -1,4 +1,5 @@
-![IssueTracker](https://user-images.githubusercontent.com/46087226/97414841-d3b29280-1947-11eb-975d-57222681f193.png)
+![erd](https://user-images.githubusercontent.com/46087226/97847911-ab55da00-1d33-11eb-941b-04818879a7bb.png)
+
 
 
 
