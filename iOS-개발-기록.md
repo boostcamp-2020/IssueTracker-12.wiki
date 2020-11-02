@@ -352,7 +352,7 @@ attributeFloatingPanel.addPanel(toParent: self)
 
 
 ```
-//TextView에 markdown 렌더링된 AttributedString을 넣으니 그 설정이 남아있어서 아래와 같이 제거함
+// TextView에 markdown 렌더링된 AttributedString을 넣으니 그 설정이 남아있어서 아래와 같이 제거함
 private func removeAttribute() {
         let font = UIFont.systemFont(ofSize: 17)
         let attributes = [NSAttributedString.Key.font: font]
