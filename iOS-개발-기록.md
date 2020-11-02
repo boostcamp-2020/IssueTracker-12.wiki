@@ -177,6 +177,7 @@ extension LoginViewController: ASAuthorizationControllerPresentationContextProvi
 - client  정보를 갖는 `GithubConstants` 구조체를 만들어 데이터를 저장
 
 **To-do**
+
 	- [ ] [보안이슈] Github API 를 통해 값을 가져오도록 변경하기
 
 - `LoginManager` 클래스 Singleton 으로 생성
