@@ -45,6 +45,26 @@ $ git push
 : Storyboard 우클릭 -> Open As -> Source Code
 -> 문제가 발생하는 부분 수정하기
 
+### NetworkManager
+Alamofire를 통해 각 메서드 구현
+```swift
+// 제네릭을 사용하여 여러가지 객체에 상관없이 사용 가능
+func getRequest<T: Decodable>(url: URLs, type: T.Type, completion: @escaping (T?) -> Void) {
+        let alamo = AF.request(url.rawValue, method: .get, parameters: nil).validate(statusCode: 200..<300)
+        
+        alamo.responseJSON { response in
+            switch response.result {
+            case .success(_) :
+                guard let data = response.data else {return}
+                let result = self.decodeJSON(data: data, type: type)
+                completion(result)
+            case .failure(let error) :
+                print(error)
+            }
+        }
+    }
+```
+
 ## 1. Login
 ### Feature List
 - [x] 로그인 화면 구성
