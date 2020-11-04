@@ -395,15 +395,18 @@ private func removeAttribute() {
 - [x] 해당 레이블 선택 시, `10. Edit Label` 화면으로 이동     
 #### 화면구성
 <img src="https://user-images.githubusercontent.com/33716159/97655436-6c602400-1aa8-11eb-9094-a3930fc243b4.png"  width="40%">
+<img src="https://user-images.githubusercontent.com/33716159/98086748-85127480-1ec2-11eb-8a8d-c362f8c88c0a.gif"  width="40%">
+
+NetworkManger를 통해 구현[2020.11.04]
 
 ## 10. Add Label / Edit Label
 ### Feature List
 - [x] pop up 형태로 구성
-- [ ] 수정 시, 기존 저장 내용 보여주기
+- [x] 수정 시, 기존 저장 내용 보여주기
 - [x] 제목, 설명, 색상 코드 입력 혹은 색상 선택 가능
-	- [ ] 리프레시 버튼 클릭 시, 랜덤하게 색상 코드와 색상 추천
+	- [x] 리프레시 버튼 클릭 시, 랜덤하게 색상 코드와 색상 추천
 - [x] 초기화 버튼 클릭 시, 입력한 값 모두 초기화
-- [ ] 저장 버튼 클릭 시, 입력한 값 저장
+- [x] 저장 버튼 클릭 시, 입력한 값 저장
 - [x] x 버튼 누르면, 조건 없이 화면 닫기
 
 #### 화면구성
@@ -424,20 +427,48 @@ private func removeAttribute() {
 - [x] 해당 마일스톤 선택 시, `12. Edit MileStone` 화면으로 이동
 #### 화면구성
 <img src="https://user-images.githubusercontent.com/33716159/97656417-c95cd980-1aaa-11eb-8fff-043e42b20083.png"  width="40%"> 
+<img src="https://user-images.githubusercontent.com/33716159/98086753-86dc3800-1ec2-11eb-9464-8d5a3ba97fc0.gif"  width="40%"> 
+
+NetworkManager를 통해 구현 [2020.11.04]
 
 ## 12. Add MileStone / Edit MileStone
 ### Feature List
 - [x] pop up 형태로 구성
-- [ ] 수정 시, 기존 저장 내용 보여주기
-- [ ] 화면 구성
+- [x] 수정 시, 기존 저장 내용 보여주기
+- [x] 화면 구성
 	- [x] 제목
-	- [ ] 완료 날짜 (선택 사항. 안 넣어도 돼야 함)
-		- [ ] yyyy-mm-dd 형식에 맞는 문자열인지 판단
-		- [ ] 형식에 맞지 않는 경우 “완료날짜” 라벨을 빨간색으로 표시
+	- [x] 완료 날짜 (선택 사항. 안 넣어도 돼야 함)
+		- [x] yyyy-mm-dd 형식에 맞는 문자열인지 판단
+		- [x] 형식에 맞지 않는 경우 “완료날짜” 라벨을 빨간색으로 표시
 	- [x] 설명 (선택 사항. 안 넣어도 돼야 함)
 	- [x] 초기화 버튼 누르면 입력한 값 모두 초기화
-	- [ ] 저장 버튼 투르면 입력한 값 저장
+	- [x] 저장 버튼 투르면 입력한 값 저장
 	- [x] x 버튼 누르면, 조건 없이 화면 닫기
+```swift
+    @IBAction func saveButtonDidTouch(_ sender: Any) {
+        guard let title = titleTextField.text,
+              let dueDate = dueDateTextField.text,
+              let content = contentTextField.text else { return }
+        //날짜 validation 확인해서 저장
+        if !dueDate.isDate() {
+            print("날짜가 올바르지 않습니다.") //toast같은걸 써서 표시?
+            return
+        }
+        
+        if isNew {
+            newMilestoneSave(milestone: Milestone(title: title, dueDate: dueDate, content: content))
+        } else {
+            milestone?.title = title
+            milestone?.dueDate = dueDate
+            milestone?.content = content
+            if let milestone = milestone {
+                editMilesoneSave(milestone: milestone)
+            }
+        }
+        dismiss(animated: true, completion: nil)
+    }
+```
+
 #### 화면 구성
 <img src="https://user-images.githubusercontent.com/33716159/97656422-c9f57000-1aaa-11eb-90ab-6ee2a97f16a7.png"  width="40%"> 
 
