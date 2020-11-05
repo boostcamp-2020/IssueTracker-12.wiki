@@ -225,7 +225,7 @@ func requestCode() {
 
 
 ## 3. Issue List
-[마지막 수정일 2020.10.26]
+[마지막 수정일 2020.11.05]
 ### featureList 
 - [x] Navigation ViewController로 생성 후, Tabbar embed
 - [x] 첫번째 Tab
@@ -238,7 +238,12 @@ func requestCode() {
 - [x] Edit 버튼 누르면 `4. Edit Issue List` 화면으로 이동
 - [x] 이슈 선택 시, `5. Issue Detail` 화면으로 이동
 - [x] 하단의 + 버튼 누르면 `7. New Issue` 화면으로 이동
-- [ ] 왼쪽 상단 Filter 버튼 누르면 `8. Filter` 화면으로 이동
+- [x] 왼쪽 상단 Filter 버튼 누르면 `8. Filter` 화면으로 이동
+
+- [x] Issue Data 를 받기 위한 Issue 모델 생성
+	- [x] 받은 데이터 화면에 적용하기
+- [ ] Issue 설명 부분은 Comment Data 를 받아와야 함
+	- [ ] 받은 데이터 화면에 적용하기
 
 **선택사항**
 - [ ] 이슈를 우에서 좌로 드래그 시, Delete 와 Close 버튼 표시하기
@@ -249,6 +254,124 @@ func requestCode() {
      
 ![화면 녹화 2020-10-27 위치 오전 11 48 44](https://user-images.githubusercontent.com/33716159/97251041-800e4f00-184a-11eb-879c-66f0832c69df.gif)       
 delete, close버튼의 기능 구현은 추후 데이터구조 확정 후 구현
+
+
+### 화면 구성
+- Issue List Cell 디자인 변경
+<img width="387" alt="스크린샷 2020-11-03 오후 5 26 40" src="https://user-images.githubusercontent.com/28432479/98089853-a6755f80-1ec6-11eb-913e-513977247faa.png">
+
+	- Open/Close 여부 라벨 표시, 마일스톤 라벨 위치 변경
+	- 하단에 다중 레이블을 설정했을 때, 스크롤 뷰를 통해 확인 할 수 있도록 변경
+
+**To-do**
+- [x] cell 사이에 separator 필요
+-> cell 사이 spacing 1로 변경
+-> collection view 및 cell 의 배경 색을 변경하는 것으로 해결
+
+- 전체 화면
+
+	- [2020.11.04 이슈 리스트 화면 수정]
+	- [2020.11.05 데이터를 받아와 적용된 화면, 디자인 일부 수정]
+<img width="762" alt="스크린샷 2020-11-05 오후 8 27 46" src="https://user-images.githubusercontent.com/28432479/98237249-f24c0580-1fa7-11eb-8665-26054ebb68ed.png">
+
+### Open/Close Label
+- PaddedLabel 사용
+-> text 중앙 정렬
+- AttributedString을 이용하여 라벨에 이미지 추가
+- 이미지와 텍스트의 높이를 맞추기 위해, y 값을 font의 descender 로 설정
+```swift
+guard let iconImage = UIImage(named: "openMark") else { return }
+guard let issueFont = openLabel.font else { return }
+
+let attributedString = NSMutableAttributedString(string: "")
+let imageAttachment = NSTextAttachment()
+imageAttachment.image = iconImage
+
+imageAttachment.bounds = CGRect(x: 0, y: issueFont.descender, width: 15, height: 15)
+attributedString.append(NSAttributedString(attachment: imageAttachment))
+attributedString.append(NSAttributedString(string: " Open"))
+openLabel.attributedText = attributedString
+```
+
+**To-do**
+- [x] 데이터를 받아와 Open/Close 여부에 따라 라벨 설정
+```swift
+private func openLabelConfigure(isOpen: Int) {
+    var imageName = "openMark"
+    var text = " Open"
+    var textColor = UIColor(named: "openIssueColor")
+    var backgroundColor = UIColor(named: "openIssue Background Color")
+    if isOpen == IssueOpen.closed.rawValue {
+        imageName = "closeMark"
+        text = " Closed"
+        textColor = UIColor(named: "closeIssueColor")
+        backgroundColor = UIColor(named: "closeIssue Background Color")
+    }
+    guard let iconImage = UIImage(named: imageName) else { return }
+    guard let issueFont = openLabel.font else { return }
+    
+    let attributedString = NSMutableAttributedString(string: "")
+    let imageAttachment = NSTextAttachment()
+    imageAttachment.image = iconImage
+    
+    imageAttachment.bounds = CGRect(x: 0, y: issueFont.descender, width: 15, height: 15)
+    attributedString.append(NSAttributedString(attachment: imageAttachment))
+    attributedString.append(NSAttributedString(string: text))
+    openLabel.attributedText = attributedString
+    openLabel.textColor = textColor
+    openLabel.backgroundColor = backgroundColor
+}
+```
+- [ ] 다른 화면에서도 사용할 수 있도록 분리하기
+
+### Labels ScrollView
+- Horizontal ScrollView 에 Label 추가
+```swift
+let labels = ["ios", "test", "web", "dhdhdhdh", "dkkdslk", "fjk", "dkdkfjdl", "dlskjfkel"]
+        
+var xPosition: CGFloat = 0
+labels.forEach { label in
+    let newLabel = PaddedLabel()
+    newLabel.text = label
+    newLabel.backgroundColor = UIColor.green
+    newLabel.textAlignment = .center
+    newLabel.paddingWidth = 14
+    newLabel.paddingHeight = 10
+    newLabel.cornerRadius = 10
+    let labelWidth = newLabel.intrinsicContentSize.width
+    
+    newLabel.frame = CGRect(x: xPosition, y: 0, width: labelWidth, height: 20)
+    
+    xPosition += (labelWidth + 6)
+    labelScrollView.addSubview(newLabel)
+    labelScrollView.contentSize.width = xPosition
+}
+```
+
+**To-do**
+- [x] 데이터를 받아와 라벨 속성을 설정할 수 있도록 수정
+```swift
+private func labelsConfigure(labels: [Label]) {
+        
+    var xPosition: CGFloat = 0
+    labels.forEach { label in
+        let newLabel = PaddedLabel()
+        newLabel.text = label.labelName
+        newLabel.backgroundColor = UIColor(hex: label.color)
+        newLabel.textAlignment = .center
+        newLabel.paddingWidth = 14
+        newLabel.paddingHeight = 10
+        newLabel.cornerRadius = 10
+        let labelWidth = newLabel.intrinsicContentSize.width
+        
+        newLabel.frame = CGRect(x: xPosition, y: 0, width: labelWidth, height: 20)
+        
+        xPosition += (labelWidth + 6)
+        labelScrollView.addSubview(newLabel)
+        labelScrollView.contentSize.width = xPosition
+    }
+}
+```
 
 ## 4. Edit Issue List
 [마지막 수정일 2020.10.27]
@@ -277,7 +400,10 @@ xib를 재활용 하고 싶었으나 constraint가 잘 안되서 그냥 storyboa
 
 ### 화면 구성
 
-<img src="https://user-images.githubusercontent.com/28432479/97283992-d8ae0e00-1883-11eb-84e7-b835973db670.png"  width="40%">
+- [2020.10.28 초기 화면 구성]
+- [2020.11.05 화면 디자인 수정 및 데이터 받아서 적용하기]
+
+<img width="690" alt="스크린샷 2020-11-05 오후 8 31 02" src="https://user-images.githubusercontent.com/28432479/98237574-74d4c500-1fa8-11eb-88a1-8951f1884ddb.png">
 
 - 이슈 내용은 상단 고정
 - 아래는 Scroll view에 table view를 추가함
@@ -286,8 +412,13 @@ xib를 재활용 하고 싶었으나 constraint가 잘 안되서 그냥 storyboa
 	- [ ] 하단 버튼은 이모티콘 버튼 들어가는 부분
 	- [ ] 우측 상단에도 버튼 추가적으로 필요
 
+- [ ] Comment 데이터 받아와서 적용해야함
+- [ ] Issue 데이터에 따라 Open/Close Label 디자인 적용하기
+- [ ] 하단바 제거하기
+
 ### 댓글 길이에 따른 셀 사이즈 지정
 
+- [2020.10.28 코멘트 내용에 따른 셀 크기 지정]
 <img width="649" alt="스크린샷 2020-10-28 오후 6 14 52" src="https://user-images.githubusercontent.com/28432479/97531755-3499a380-19f8-11eb-8ebb-dab85f51306d.png">
 
 - TextView 에 내용을 실시간으로 입력하는 것이 아닌 저장된 데이터를 가져오는 방식
@@ -313,6 +444,30 @@ commentTextView.constraints.forEach { (constraint) in
 **참고.**
 - [Swift 4: Easy Trick to Auto Sizing UITextView in Real Time - YouTube](https://www.youtube.com/watch?v=0Jb29c22xu8)
 - [iOS UITextView 높이를 동적으로 조절하기](https://baked-corn.tistory.com/83)
+
+### Issue List 로 부터 데이터를 전달받기 위한 Delegate 채택
+
+- [2020.11.05 Issue List 로 부터 데이터 전달 받기]
+```swift
+protocol SendIssueDataDelegate {
+    
+    func sendIssueData(issue: Issue)
+}
+
+extension IssueDetailViewController: SendIssueDataDelegate {
+    
+    func sendIssueData(issue: Issue) {
+        
+        self.issue = issue
+    }
+}
+```
+
+- 발생 문제
+
+: 데이터를 전달 받고 바로 UI 적용 시, 해당 화면 요소가(ex. Label) nil 이라며 error 발생함
+
+-> 데이터를 받아둔 뒤, viewDidLoad() 하는 시점에서 데이터를 넣어주도록 함
 
 ## 6. Issue Detail Floating Panel
 ### Feature List
