@@ -27,7 +27,7 @@
 - [Web 기술스택](https://github.com/boostcamp-2020/IssueTracker-12/wiki/Web-%EA%B8%B0%EC%88%A0%EC%8A%A4%ED%83%9D)
 - [DB ERD, CRUD API 계획](https://github.com/boostcamp-2020/IssueTracker-12/wiki/DB-ERD,--CRUD-API-%EA%B3%84%ED%9A%8D)
 - [Web BE Project 구조](https://github.com/boostcamp-2020/IssueTracker-12/wiki/Web-BE-Project-Structure)
-
+- [Web FE Project 구조](https://github.com/boostcamp-2020/IssueTracker-12/wiki/Web-FE-Project-Structure)
 #### Web 참고자료
 - [SNS Login Logic, Auth 논의](https://github.com/boostcamp-2020/IssueTracker-12/wiki/SNS-Login-Logic,-Auth-%EB%85%BC%EC%9D%98)
 - [서버 권한 관리 방법](https://github.com/boostcamp-2020/IssueTracker-12/wiki/서버-권한-관리-방법)
