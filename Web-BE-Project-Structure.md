@@ -15,13 +15,15 @@ server
 │   └───api
 │       ├───auth
 │       |   ├───controller.js
-│       |   ├───index.js
-│       |   ├───login.js
-│       |   └───register.js
+│       |   └───index.js
 │       ├───comment
 │       |   ├───controller.js
 │       |   └───index.js
 │       ├───issue
+│       |   ├───comment
+│       |   |    ├───comment
+│       |   |    ├───controller.js
+│       |   |    └───index.js
 │       |   ├───controller.js
 │       |   └───index.js
 │       ├───label
