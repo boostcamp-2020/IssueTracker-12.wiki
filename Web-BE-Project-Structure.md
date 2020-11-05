@@ -1,4 +1,4 @@
-``` 
+```bash
 server
 |   app.js          # App entry point
 ├───config          # Environment variables and configs
