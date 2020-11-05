@@ -381,9 +381,27 @@ private func removeAttribute() {
     }
 ```
 #### 화면구성
-<img src="https://user-images.githubusercontent.com/33716159/97870890-f7664600-1d56-11eb-9f4c-078d3eab692f.gif">
+![](https://user-images.githubusercontent.com/33716159/97870890-f7664600-1d56-11eb-9f4c-078d3eab692f.gif")
 
 ## 8. Filter
+### Feature List
+- [x] `3. Issue List` 화면에서 Filter 버튼 선택 시, modal 형태로 보여주기
+- [ ] 필터 선택 화면 구성하기
+- [ ] 필터 선택 시, 창을 닫으면서 해당 조건만 필터링해서 이슈 리스트 표시
+- [ ] 세부 조건 항목을 선택하면 작성자/레이블/마일스톤/담당자 목록 표시 및 선택 기능
+	- [ ] 서로 조합할 수 있음
+	- [ ] 각각의 목록을 어떻게 표시할 건지?
+	- [ ] 선택 시, 선택된 값들은 해당 화면에 보여주지 않는지
+- [X] Cancel 버튼 클릭 시, 필터 적용되지 않고 닫기
+- [ ] Done 버튼 클릭 시, 모든 조건을 적용하여 필터링
+
+- Static Cell 을 가지는 TableView 는 UITableViewController 를 상속한 객체에서만 동작 가능하기 때문에 아래와 같이 UITableViewController 를 상속한 객체를 Container View 에 embed해서 보여주는 구조를 이용하는 것이 좋다.     
+참고: https://fluffy.es/static-table-view/
+<img src="https://user-images.githubusercontent.com/33716159/98229370-2837bc80-1f9d-11eb-99d0-1a97c235387a.png" width="40%">
+
+#### 화면구성
+<img src="https://user-images.githubusercontent.com/33716159/98216365-519c1c80-1f8c-11eb-9d15-7f8887238bcc.png" width="40%">
+
 
 ## 9. Label
 ### Feature List
@@ -427,7 +445,7 @@ NetworkManger를 통해 구현[2020.11.04]
 - [x] 해당 마일스톤 선택 시, `12. Edit MileStone` 화면으로 이동
 #### 화면구성
 <img src="https://user-images.githubusercontent.com/33716159/97656417-c95cd980-1aaa-11eb-8fff-043e42b20083.png"  width="40%"> 
-<img src="https://user-images.githubusercontent.com/33716159/98086753-86dc3800-1ec2-11eb-9464-8d5a3ba97fc0.gif"  width="40%"> 
+![]("https://user-images.githubusercontent.com/33716159/98086753-86dc3800-1ec2-11eb-9464-8d5a3ba97fc0.gif")
 
 NetworkManager를 통해 구현 [2020.11.04]
 
