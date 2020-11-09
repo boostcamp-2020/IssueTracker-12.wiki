@@ -1,6 +1,7 @@
 ### 🍎 Weekly Meeting 
 - [Week1](https://github.com/boostcamp-2020/IssueTracker-12/wiki/Week1-주간회의)
 - [Week2](https://github.com/boostcamp-2020/IssueTracker-12/wiki/Week2-주간회의)
+- [Week3](https://github.com/boostcamp-2020/IssueTracker-12/wiki/Week3-%EC%A3%BC%EA%B0%84%ED%9A%8C%EC%9D%98)
 ### 🍎 Daily Scrum
 
 | 📌 Week1 | 📌 Week2 | 📌 Week3 |
