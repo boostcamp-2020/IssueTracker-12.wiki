@@ -18,6 +18,7 @@
 ### 🔥 팀 회고
 - [week1](https://github.com/boostcamp-2020/IssueTracker-12/wiki/Week1-%ED%8C%80%ED%9A%8C%EA%B3%A0)
 - [week2](https://github.com/boostcamp-2020/IssueTracker-12/wiki/Week2-%ED%8C%80-%ED%9A%8C%EA%B3%A0)
+- [week3](https://github.com/boostcamp-2020/IssueTracker-12/wiki/Week3-%ED%8C%80-%ED%9A%8C%EA%B3%A0)
 
 ### 🔥 공통 
 - [Ground Rules](https://github.com/boostcamp-2020/IssueTracker-12/wiki/Ground-Rule)
