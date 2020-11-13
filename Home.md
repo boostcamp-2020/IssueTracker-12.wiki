@@ -13,6 +13,7 @@
 - [week2 iOS](https://github.com/boostcamp-2020/IssueTracker-12/wiki/Week2-iOS-%ED%94%BC%EC%96%B4%EC%84%B8%EC%85%98)
 - [week2 Web](https://github.com/boostcamp-2020/IssueTracker-12/wiki/Week2-Web-%ED%94%BC%EC%96%B4%EC%84%B8%EC%85%98)
 - [week3 iOS](https://github.com/boostcamp-2020/IssueTracker-12/wiki/Week3-iOS-%ED%94%BC%EC%96%B4%EC%84%B8%EC%85%98)
+- [week3 Web](https://github.com/boostcamp-2020/IssueTracker-12/wiki/Web-Peer-week3)
 
 ### 🔥 팀 회고
 - [week1](https://github.com/boostcamp-2020/IssueTracker-12/wiki/Week1-%ED%8C%80%ED%9A%8C%EA%B3%A0)
