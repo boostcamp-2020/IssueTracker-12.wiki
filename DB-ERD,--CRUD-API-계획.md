@@ -1,4 +1,5 @@
-![erd](https://user-images.githubusercontent.com/46087226/97847911-ab55da00-1d33-11eb-941b-04818879a7bb.png)
+![erd](https://i.imgur.com/43kVbfO.png)
+
 
 
 
